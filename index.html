@@ -234,7 +234,7 @@
                     <div class="p-3 bg-blue-500/10 dark:bg-purple-500/20 rounded-xl mb-3 text-blue-600 dark:text-purple-300">
                         <i data-lucide="code" class="w-6 h-6"></i>
                     </div>
-                    <span class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-indigo-200" id="stat-projects" data-target="3">0</span>
+                    <span class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-indigo-200" id="stat-projects" data-target="8">0</span>
                     <span class="text-xs font-bold text-blue-700 dark:text-indigo-400 uppercase tracking-widest mt-1">Personal Projects</span>
                 </div>
                 <!-- Stat Card 3 -->
@@ -364,24 +364,24 @@
             <div class="text-center space-y-3 mb-12">
                 <h2 class="text-xs font-bold text-blue-600 dark:text-purple-400 uppercase tracking-widest">Engineering Sandbox</h2>
                 <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Projects and Publications</h3>
+                <div class="flex justify-center gap-3 mt-6 mb-10">
+                    <button id="show-projects"
+                        class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-md">
+                        <i data-lucide="code" class="w-4 h-4 inline mr-2"></i>
+                        Projects
+                    </button>
+
+                    <button id="show-publications"
+                        class="px-6 py-3 rounded-xl border border-cyan-300 dark:border-indigo-500/30 text-cyan-800 dark:text-indigo-300 font-semibold text-sm">
+                        <i data-lucide="book-open" class="w-4 h-4 inline mr-2"></i>
+                        Publications
+                    </button>
+                </div>
                 <p class="text-slate-500 dark:text-indigo-300 max-w-xl mx-auto text-sm md:text-base">Selected production-ready machine learning architectures and backend pipelines.</p>
             </div>
 
-            <div class="space-y-6" id="project-list">
-
-                <!-- Thambi AI -->
-                <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-blue-600 dark:text-indigo-300"><i data-lucide="message-square-code" class="w-6 h-6"></i></div>
-                        <div><h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">Thambi AI</h4><p class="text-xs text-blue-600 dark:text-indigo-400 font-bold uppercase tracking-wider">Mobile & Backend Ecosystem</p></div>
-                    </div>
-                    <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6">
-                        <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Developed an intelligent personal assistant using Flutter, Flask, and Gemini API that enables natural language conversations and task automation.</span></li>
-                        <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Integrated application control, website navigation, email assistance, file management, and productivity-focused automation features.</span></li>
-                        <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Designed a scalable backend architecture capable of handling AI-powered responses and user requests efficiently.</span></li>
-                    </ul>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flutter</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flask</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Gemini API</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span></div><a href="https://github.com/BhumulaLakshmiNarayanaReddy/ThambiAI" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div>
-                </article>
+            <div id="projects-panel">
+                <div class="space-y-6" id="project-list">
 
                 <!-- SupportPilot AI -->
                 <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-indigo-500/40 transition-all">
@@ -394,8 +394,25 @@
                         <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Built an end-to-end workflow combining a modern frontend with a FastAPI backend and machine learning-based text classification.</span></li>
                         <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Implemented ticket analysis, confidence scoring, classification workflows, and reusable components for efficient support management.</span></li>
                     </ul>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">React.js</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">FastAPI</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Machine Learning</span></div><a href="https://github.com/BhumulaLakshmiNarayanaReddy/Infosys-project" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">React.js</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">FastAPI</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Machine Learning</span></div><div class="flex flex-wrap items-center gap-3">
+                    <a href="YOUR_HOSTED_PROJECT_URL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> View Live Project</a>
+                    <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Infosys-project" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
                 </article>
+
+                <!-- Thambi AI -->
+                <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-blue-600 dark:text-indigo-300"><i data-lucide="message-square-code" class="w-6 h-6"></i></div>
+                        <div><h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">Thambi AI</h4><p class="text-xs text-blue-600 dark:text-indigo-400 font-bold uppercase tracking-wider">Mobile & Backend Ecosystem</p></div>
+                    </div>
+                    <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Developed an intelligent personal assistant using Flutter, Flask, and Gemini API that enables natural language conversations and task automation.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Integrated application control, website navigation, email assistance, file management, and productivity-focused automation features.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Designed a scalable backend architecture capable of handling AI-powered responses and user requests efficiently.</span></li>
+                    </ul>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flutter</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flask</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Gemini API</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span></div><div class="flex flex-wrap items-center gap-3">
+                   <a href="https://github.com/BhumulaLakshmiNarayanaReddy/ThambiAI" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
+               </article>
 
                 <!-- Medicine Dispenser -->
                 <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
@@ -408,10 +425,27 @@
                         <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Integrated servo motors, ultrasonic sensing, LCD display, LEDs, and a buzzer to automate dispensing and provide medicine pickup notifications.</span></li>
                         <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Implemented Wi-Fi connectivity and remote configuration to support multiple medicine slots and reliable automated dispensing.</span></li>
                     </ul>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">ESP32</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Blynk IoT</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">IoT</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Arduino</span></div><a href="https://github.com/BhumulaLakshmiNarayanaReddy/MedicineDispenser" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div>
-                </article>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">ESP32</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Blynk IoT</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">IoT</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Arduino</span></div><div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.youtube.com/watch?v=oiXxH6SFx9c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> View Video</a>
+                    <a href="https://github.com/BhumulaLakshmiNarayanaReddy/MedicineDispenser" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
+                   </article>
 
                 <div id="extra-projects" class="hidden space-y-6">
+                    <!-- Sports Scheduler -->
+                    <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-blue-600 dark:text-indigo-300"><i data-lucide="calendar-days" class="w-6 h-6"></i></div>
+                            <div><h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">Sports Scheduler</h4><p class="text-xs text-blue-600 dark:text-indigo-400 font-bold uppercase tracking-wider">Sports Scheduling & Management Platform</p></div>
+                        </div>
+                        <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6">
+                            <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Developed a sports scheduling application to organize and manage sports events and match schedules.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Implemented scheduling workflows to help users manage event details and access organized sports schedules.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Built a centralized platform to simplify sports event coordination and schedule management.</span></li>
+                        </ul>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">React.js</span><span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">JavaScript</span><span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">HTML5</span><span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">CSS3</span><span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">Node.js</span></div><div class="flex flex-wrap items-center gap-3">
+                        <a href="https://sports-scheduler-self.vercel.app/login" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> View Live Project</a>
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Sports-Scheduler" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
+                    </article>
 
                     <!-- Study Mode -->
                     <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
@@ -439,20 +473,9 @@
                                 <span>Integrated local SQLite storage for tracking screen time, daily goals, and study history, with persistent scheduling and session management.</span>
                             </li>
                         </ul>
-                    
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20">
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flutter</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Dart</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Kotlin</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">SQLite</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Riverpod</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Android Services</span>
-                            </div>
-                            <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Study_Mode" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all">
-                                <i class="fa-brands fa-github text-sm"></i> View Codebase
-                            </a>
-                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flutter</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Dart</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Kotlin</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">SQLite</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Riverpod</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Android Services</span></div><div class="flex flex-wrap items-center gap-3">
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Study_Mode/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="download" class="w-4 h-4"></i> Download App</a>
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Study_Mode" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
                     </article>
 
                     <!-- Rising Waters -->
@@ -466,21 +489,27 @@
                             <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Implemented data preprocessing, exploratory analysis, and machine learning model evaluation to identify an effective flood prediction approach.</span></li>
                             <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Integrated the trained model with a Flask web application to provide users with an accessible interface for flood risk prediction.</span></li>
                         </ul>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Machine Learning</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flask</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Data Analysis</span></div><a href="https://github.com/BhumulaLakshmiNarayanaReddy/Rising-Waters" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Machine Learning</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flask</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Data Analysis</span></div><div class="flex flex-wrap items-center gap-3">
+                        <a href="https://rising-waters-eight.vercel.app/predict" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> View Live Project</a>
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Rising-Waters" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
                     </article>
 
                     <!-- Classroom Attention Finder -->
                     <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-indigo-500/40 transition-all">
                         <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 rounded-xl bg-indigo-500/10 dark:bg-purple-500/20 flex items-center justify-center text-indigo-600 dark:text-purple-300"><i data-lucide="scan-eye" class="w-6 h-6"></i></div><div><h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">Classroom Attention Finder</h4><p class="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">Computer Vision Analytics System</p></div></div>
                         <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6"><li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Built a real-time classroom monitoring system using Python, OpenCV, and MediaPipe to analyze student attentiveness through facial landmarks and eye movement detection.</span></li><li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Implemented computer vision algorithms to track engagement levels and help educators understand classroom participation.</span></li><li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Generates automated attention insights and analytics to support data-driven teaching strategies.</span></li></ul>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">MediaPipe</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">OpenCV</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flask</span></div><a href="https://github.com/BhumulaLakshmiNarayanaReddy/Classroom-Attention-Finder" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">MediaPipe</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">OpenCV</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flask</span></div><div class="flex flex-wrap items-center gap-3">
+                        <a href="https://classroom-attention-finder.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> View Live Project</a>
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/Classroom-Attention-Finder" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
                     </article>
 
                     <!-- ATS Analyser -->
                     <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
                         <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-blue-600 dark:text-indigo-300"><i data-lucide="file-search" class="w-6 h-6"></i></div><div><h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">ATS Analyser</h4><p class="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">Natural Language Processing Engine</p></div></div>
                         <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6"><li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Developed an intelligent resume analysis system that compares resumes against job descriptions using Natural Language Processing and AI techniques.</span></li><li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Automatically identifies missing keywords, skill gaps, and ATS compatibility issues to help candidates optimize their resumes.</span></li><li class="flex items-start gap-2"><span class="text-blue-600 dark:text-indigo-400 mt-1">•</span><span>Provides actionable feedback and resume improvement suggestions, increasing the chances of passing ATS screening processes.</span></li></ul>
-                        <div class="flex justify-end pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><a href="https://github.com/BhumulaLakshmiNarayanaReddy/ATS-Analyser" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div></div><div class="flex flex-wrap items-center gap-3">
+                        <a href="https://ats-analyser-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> View Live Project</a>
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/ATS-Analyser" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>                  
                     </article>
 
                     <!-- SaveX - Expense Tracker -->
@@ -509,19 +538,9 @@
                                 <span>Integrated a Flask backend with MongoDB, secure authentication, OTP verification, and QR scanning functionality for seamless expense management.</span>
                             </li>
                         </ul>
-                    
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20">
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flutter</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Dart</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python Flask</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">MongoDB</span>
-                                <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Provider</span>
-                            </div>
-                            <a href="https://github.com/logic-inlets/SaveX-Expense-Tracker" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all">
-                                <i class="fa-brands fa-github text-sm"></i> View Codebase
-                            </a>
-                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20"><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Flutter</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Dart</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python Flask</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">MongoDB</span><span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Provider</span></div><div class="flex flex-wrap items-center gap-3">
+                        <a href="https://github.com/BhumulaLakshmiNarayanaReddy/SaveX-Expense-Tracker/releases/download/v1.0.0/SaveX.apk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i data-lucide="download" class="w-4 h-4"></i> Download App</a>
+                        <a href="https://github.com/logic-inlets/SaveX-Expense-Tracker" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all"><i class="fa-brands fa-github text-sm"></i> View Codebase</a></div></div>
                     </article>
 
                     <section class="reveal glass-light dark:glass-dark dark:bg-indigo-950/20 rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between border-dashed border-2 border-cyan-300 dark:border-indigo-500/40"><div class="text-center md:text-left"><h3 class="text-xl font-bold text-slate-400 dark:text-indigo-400">More Projects Coming Soon...</h3><p class="text-slate-500 mt-2 text-sm">Currently training custom Transformers and developing automated LLM pipelines.</p></div><div class="p-4 bg-slate-200 dark:bg-indigo-900 rounded-2xl text-slate-500 mt-6 md:mt-0"><i data-lucide="code" class="w-8 h-8"></i></div></section>
@@ -529,6 +548,138 @@
             </div>
 
             <div class="text-center mt-8"><button id="toggle-projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-cyan-300 dark:border-indigo-500/30 hover:bg-cyan-100 dark:hover:bg-indigo-950/60 text-cyan-800 dark:text-indigo-300 font-semibold transition-all"><i data-lucide="plus" class="w-4 h-4"></i> See All Projects</button></div>
+        </div>
+        <!-- Publications Panel -->
+        <div id="publications-panel" class="hidden space-y-6">
+
+            <!-- Publication 1 -->
+            <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
+
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-blue-600 dark:text-indigo-300">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+
+                    <div>
+                        <h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">
+                            Real-Time Personal Protective Equipment (PPE) Violation Detection System using YOLO
+                        </h4>
+                        <p class="text-xs text-blue-600 dark:text-indigo-400 font-bold uppercase tracking-wider">
+                            Computer Vision & Deep Learning Research
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6">
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-600 dark:text-indigo-400 mt-1">•</span>
+                        <span>Proposed a real-time PPE monitoring framework using YOLOv8 and OpenCV to detect safety equipment such as helmets, gloves, goggles, jackets, and footwear.</span>
+                    </li>
+
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-600 dark:text-indigo-400 mt-1">•</span>
+                        <span>Integrated worker tracking, PPE association, temporal violation validation, and timestamp-based logging to identify workplace safety violations.</span>
+                    </li>
+
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-600 dark:text-indigo-400 mt-1">•</span>
+                        <span>Reported an overall mAP@0.5 of 0.831 and an F1-score of 84% for worker-level PPE compliance evaluation.</span>
+                    </li>
+                </ul>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20">
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">YOLOv8</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">OpenCV</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Computer Vision</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Deep Learning</span>
+                    </div>
+
+                    <a href="#" target="_blank"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        View Publication
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- Publication 2 -->
+            <article class="reveal rounded-3xl glass-light dark:glass-dark dark:bg-indigo-950/20 border border-cyan-200 dark:border-indigo-500/40 p-6 md:p-8 hover:border-blue-500/40 transition-all">
+
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-blue-600 dark:text-indigo-300">
+                        <i data-lucide="microscope" class="w-6 h-6"></i>
+                    </div>
+
+                    <div>
+                        <h4 class="text-2xl font-extrabold text-slate-900 dark:text-indigo-200">
+                            Enhanced Cell Segmentation through Spatial Transformer Network in U-Net 
+                        </h4>
+                        <p class="text-xs text-blue-600 dark:text-indigo-400 font-bold uppercase tracking-wider">
+                            Medical Image Processing & Deep Learning Research
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="space-y-3 text-sm md:text-base text-slate-600 dark:text-slate-300 mb-6">
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-600 dark:text-indigo-400 mt-1">•</span>
+                        <span>Explored a U-Net-based deep learning approach for segmenting cells from microscopy images.</span>
+                    </li>
+
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-600 dark:text-indigo-400 mt-1">•</span>
+                        <span>Worked on image preprocessing and scaling to improve segmentation performance and support the identification of cell orientation and surrounding structures.</span>
+                    </li>
+
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-600 dark:text-indigo-400 mt-1">•</span>
+                        <span>Achieved a reported evaluation score of 0.9689 against the ground-truth data.</span>
+                    </li>
+                </ul>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-cyan-100 dark:border-indigo-500/20">
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Python</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">U-Net</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Deep Learning</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Image Processing</span>
+
+                        <span class="px-3 py-1 bg-slate-200/50 dark:bg-indigo-950/40 text-slate-700 dark:text-indigo-300 text-xs font-semibold rounded-lg border border-cyan-300 dark:border-indigo-500/30">Computer Vision</span>
+                    </div>
+
+                    <a href="#" target="_blank"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs tracking-wide shadow-md transition-all">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        View Publication
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- Add future publication articles here -->
+            <article class="rounded-3xl border border-dashed border-cyan-400/40
+                bg-white/5 dark:bg-slate-800/30 p-8 text-center">
+                <h4 class="text-xl font-bold text-slate-800 dark:text-white">
+                    More Publications Coming Soon...
+                </h4>
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                    More research papers and publications will be added here.
+                </p>
+            </article>
+
+        </div>
         </div>
     </section>
 
@@ -1493,8 +1644,34 @@
             }
         });
 
-        const projectToggle = document.getElementById('toggle-projects');
+        // Projects and Publications Switching
+        const showProjectsBtn = document.getElementById('show-projects');
+        const showPublicationsBtn = document.getElementById('show-publications');
+
+        const projectsPanel = document.getElementById('projects-panel');
+        const publicationsPanel = document.getElementById('publications-panel');
+
+        showProjectsBtn.addEventListener('click', () => {
+
+            projectsPanel.classList.remove('hidden');
+            publicationsPanel.classList.add('hidden');
+
+            showProjectsBtn.classList.add('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white');
+            showPublicationsBtn.classList.remove('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white');
+
+        });
+
+        showPublicationsBtn.addEventListener('click', () => {
+
+            publicationsPanel.classList.remove('hidden');
+            projectsPanel.classList.add('hidden');
+
+            showPublicationsBtn.classList.add('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white');
+            showProjectsBtn.classList.remove('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white');
+
+        });
         const extraProjects = document.getElementById('extra-projects');
+        const projectToggle = document.getElementById('toggle-projects');
         projectToggle.addEventListener('click', () => {
             const expanded = !extraProjects.classList.contains('hidden');
             extraProjects.classList.toggle('hidden', expanded);
